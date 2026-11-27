@@ -13,6 +13,8 @@ CREATE TABLE User (
     Street       VARCHAR(150),
     City         VARCHAR(100),
     Province     VARCHAR(100)
+    PostalCodeID BIGINT REFERENCES PostalCode(PostalCodeID)
+
 );
 
 DROP TABLE IF EXISTS Organization CASCADE;
@@ -24,6 +26,7 @@ CREATE TABLE Organization (
     Street          VARCHAR(150),
     City            VARCHAR(100),
     Province        VARCHAR(100)
+    PostalCodeID BIGINT REFERENCES PostalCode(PostalCodeID)
 );
 
 DROP TABLE IF EXISTS Conversations CASCADE;
