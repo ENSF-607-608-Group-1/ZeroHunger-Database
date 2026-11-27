@@ -197,6 +197,9 @@ CREATE TABLE User_DistributionEvent (
 DROP TABLE IF EXISTS Donation CASCADE;
 CREATE TABLE Donation (
     DonationID BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    DonationTitle  VARCHAR(100) NOT NULL,
+    PickupTime  Time NOT NULL,
+    ItemQuantities BIGINT NOT NULL,
     UpdatedAt  TIMESTAMPTZ NOT NULL DEFAULT now(),
     FoodItemID BIGINT NOT NULL REFERENCES FoodItem(FoodItemID),
     EventID    BIGINT REFERENCES DistributionEvent(EventID),   
