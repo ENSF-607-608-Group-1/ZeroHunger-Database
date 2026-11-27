@@ -7,7 +7,7 @@ CREATE TABLE PostalCode (
     Code         VARCHAR(10) NOT NULL UNIQUE,    
     City         VARCHAR(100),
     Province     VARCHAR(100)
-
+);
 
 CREATE TABLE Conversations (
     ConversationID   BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
