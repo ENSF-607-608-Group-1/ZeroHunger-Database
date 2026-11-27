@@ -1,4 +1,6 @@
 
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
 BEGIN;
 
 
@@ -95,7 +97,6 @@ CREATE TABLE Posts (
     UserID    BIGINT       NOT NULL REFERENCES Users(UserID)
 );
 
--
 CREATE TABLE Tags (
     TagID    BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     TagLabel VARCHAR(50) NOT NULL,
@@ -132,13 +133,13 @@ CREATE TABLE UserPreferences (
 
 CREATE TABLE UserPref_Allergen (
     ProfileID  BIGINT NOT NULL REFERENCES UserPreferences(ProfileID) ON DELETE CASCADE,
-    AllergenID BIGINT NOT NULL REFERENCES Allergen(AllergenID),
+    AllergenID BIGINT NOT NULL REFERENCES Allergen(AllergenID) ON DELETE CASCADE,
     PRIMARY KEY (ProfileID, AllergenID)
 );
 
 CREATE TABLE UserPref_FoodCateg (
     ProfileID  BIGINT NOT NULL REFERENCES UserPreferences(ProfileID) ON DELETE CASCADE,
-    CategoryID BIGINT NOT NULL REFERENCES FoodCategory(CategoryID),
+    CategoryID BIGINT NOT NULL REFERENCES FoodCategory(CategoryID) ON DELETE CASCADE,
     PRIMARY KEY (ProfileID, CategoryID)
 );
 
