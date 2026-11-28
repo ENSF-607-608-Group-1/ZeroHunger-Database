@@ -24,15 +24,9 @@ On Windows, if the command is not found, add the PostgreSQL `bin` folder (for ex
 
 Run these from the folder that contains the files.
 
-**1. Create an empty database**
-```
-createdb -U postgres fooddb
-```
+**1. Create an empty database **
 
-**2. Create the tables**
-```
-psql -U postgres -d fooddb -v ON_ERROR_STOP=1 -f schema.sql
-```
+**2. Create the tables schema.sql **
 You should see a list of `CREATE TABLE` and `CREATE INDEX` lines ending with `COMMIT`.
 
 **3. Load the sample data using the seed file**
